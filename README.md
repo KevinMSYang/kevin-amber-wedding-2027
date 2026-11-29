@@ -1,1 +1,2 @@
-# kevin-amber-wedding-2027
+# Wedding Portal V4
+Private Excel is the source of wedding management data. Install dependencies with `pip install -r requirements.txt`. Run `python scripts/build.py /private/path/master.xlsx`, then `python scripts/validate.py`. Preview using `python -m http.server 8000` and open the home, planning and guest pages. Meeting drafts stay in browser local storage. Remote images are references and may fail to load. Review generated public data before committing; never commit the workbook or contracts. GitHub Pages is public, including planning JSON. Verify all three live pages after publishing. Roll back only to a privacy-reviewed commit.
