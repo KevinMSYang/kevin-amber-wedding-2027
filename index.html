@@ -1,1 +1,195 @@
-<!doctype html><html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Kevin &amp; Amber · V4</title><link rel="stylesheet" href="./assets/style.css"><body data-page="home"><header id="header"></header><main id="main">Loading…</main><footer id="footer"></footer><script src="./assets/app.js"></script></body></html>
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kevin &amp; Amber | Wedding</title>
+<style>
+:root{color-scheme:dark;--bg:#171b12;--panel:#22291d;--ink:#fff5e4;--muted:#cdc6b3;--line:#a89970;--gold:#dfca9d;--serif:Georgia,"Times New Roman",serif;--radius:20px}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.55 system-ui,sans-serif}a{color:inherit}button,input,select,textarea{font:inherit}button,a,input,select,textarea{outline-offset:5px}h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.05;margin:0 0 .5em}h2{font-size:clamp(2rem,4vw,3.3rem)}h3{font-size:1.4rem}p{margin:.5em 0 1em}small,.eyebrow{letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}.wrap{width:min(1200px,calc(100% - 32px));margin:auto}.top,.foot{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:15px 0}.top a,.foot a,.side a{text-decoration:none}.mark{font:1.45rem var(--serif)}.foot{border-top:1px solid #a8997066;font-size:.82rem;color:var(--muted);margin-top:28px;flex-wrap:wrap}.home-intro{text-align:center;padding:clamp(36px,7vw,85px) 0 35px;background:radial-gradient(ellipse at top,#343a25,transparent 65%)}.home-intro h1{font-size:clamp(3.5rem,11vw,9rem);font-style:italic;margin:.13em 0}.home-intro p{color:var(--muted);letter-spacing:.11em}.choices,.split,.rooms{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}.photo{position:relative;isolation:isolate;overflow:hidden;border-radius:var(--radius);background:#313a29}.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}.photo::after{position:absolute;inset:0;content:"";background:linear-gradient(180deg,#161a1108 5%,#1519106b 42%,#13170ff5 100%);z-index:-1}.choice{border:1px solid #a8997080;min-height:390px;display:flex;flex-direction:column;justify-content:flex-end;text-align:center;text-decoration:none;padding:22px;transition:transform .25s,border-color .25s}.choice:hover{transform:translateY(-4px);border-color:var(--gold)}.choice h2{font-style:italic;margin:0}.number{font:clamp(2.6rem,6vw,4.6rem)/1 var(--serif);margin:9px 0 0}.choice .link{margin-top:12px;text-decoration:underline;text-underline-offset:5px;color:var(--gold)}.layout{display:grid;grid-template-columns:190px minmax(0,1fr);gap:24px;align-items:start}.side{position:sticky;top:14px;display:grid;gap:4px;background:var(--panel);border-radius:15px;padding:10px;z-index:3}.side a{display:block;padding:10px 12px;border-radius:9px;white-space:nowrap;color:var(--muted)}.side a[aria-current],.side a:hover{background:#4a4933;color:var(--ink)}.hero{min-height:260px;display:grid;align-content:end;padding:clamp(20px,5vw,48px)}.hero h1{font-size:clamp(2.55rem,7vw,5.2rem);font-style:italic;margin:.1em 0}.section{padding:22px 0;animation:appear .27s ease-out}@keyframes appear{from{opacity:.35;transform:translateY(6px)}to{opacity:1;transform:none}}.box{padding:22px;background:var(--panel);border:1px solid #a8997055;border-radius:var(--radius)}.map{border:0;width:100%;min-height:295px;border-radius:var(--radius);background:#2c3326}.button,button{display:inline-block;border:1px solid var(--gold);border-radius:9px;padding:10px 16px;text-decoration:none;background:var(--gold);color:#202316;cursor:pointer;font-weight:650}.muted{color:var(--muted)}.timeline{padding:0;list-style:none}.timeline li{padding:12px 0;border-bottom:1px solid #a8997055}.timeline strong{display:inline-block;min-width:8.7rem;color:var(--gold)}.room-photo{min-height:200px;margin-bottom:16px}.invite{text-align:center;padding:42px 20px;border:1px solid var(--line);border-radius:var(--radius);background:#292e1e}.invite h2{font-style:italic}.filter,form{display:grid;gap:12px}.filter{max-width:360px;margin-bottom:16px}input,select,textarea{width:100%;padding:10px;border:1px solid #a899707d;background:#171b12;color:var(--ink);border-radius:8px}label{display:grid;gap:4px}fieldset{border:1px solid #a899707d;border-radius:12px;padding:12px 16px;min-width:0}fieldset label{display:inline-flex;align-items:center;gap:8px;margin-right:16px}fieldset input{width:auto}form{max-width:620px}form button{justify-self:start}.details{display:grid;gap:12px}details{padding:12px 14px;background:var(--panel);border-radius:10px}summary{cursor:pointer}[hidden]{display:none!important}.credit{font-size:.8rem;color:var(--muted)}
+@media(max-width:720px){.layout,.choices,.split,.rooms{grid-template-columns:1fr}.layout{gap:12px}.side{top:0;display:flex;overflow-x:auto;gap:4px;border-radius:10px;padding:6px}.side a{padding:9px 10px}.choice{min-height:275px}.hero{min-height:202px}.section{padding-top:17px}.map{min-height:245px}.top{font-size:.85rem}.room-photo{min-height:175px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.hotel-thumb{position:relative;display:block;aspect-ratio:16/8;overflow:hidden;background:#343a2b;border-radius:13px;margin:0 0 14px;text-decoration:none}
+.hotel-thumb img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .25s}
+.hotel-thumb:hover img{transform:scale(1.035)}
+.hotel-photo-fallback{display:grid;height:100%;place-items:center;color:var(--gold);text-decoration:underline}
+
+.envelope-stage{text-align:center;padding:20px 0 12px}
+.envelope{position:relative;isolation:isolate;width:min(100%,460px);aspect-ratio:1.65;margin:18px auto;background:#3d4732;border:1px solid #9c8b61;border-radius:13px;cursor:pointer;perspective:850px}
+.envelope::before,.envelope::after,.envelope-flap{position:absolute;inset:0;content:"";pointer-events:none}
+.envelope::before{z-index:2;border-radius:inherit;background:linear-gradient(150deg,#667356,#39452d);clip-path:polygon(0 35%,50% 75%,100% 35%,100% 100%,0 100%)}
+.envelope-flap{z-index:3;border-radius:inherit;background:linear-gradient(#657053,#424c36);clip-path:polygon(0 0,100% 0,50% 67%);transform-origin:50% 0}
+.envelope-letter{position:absolute;z-index:1;inset:16% 10% 8%;display:grid;place-items:center;background:#fff1d6;color:#383323;border-radius:5px;font:clamp(1.4rem,5vw,2.6rem) var(--serif)}
+.envelope-seal{position:absolute;z-index:4;top:55%;left:50%;translate:-50% -50%;width:3.5rem;aspect-ratio:1;display:grid;place-items:center;border:1px solid #d09d72;border-radius:50%;background:radial-gradient(circle at 34% 28%,#ae6e51,#69422e);box-shadow:0 3px 8px #0007;color:#fff1d6;font:1rem var(--serif)}
+.envelope.is-opening{pointer-events:none}
+.is-opening .envelope-flap{animation:unfold .55s ease-in-out forwards}
+.is-opening .envelope-seal{animation:unseal .3s ease-out forwards}
+.is-opening .envelope-letter{animation:draw-letter .55s .43s ease-out forwards}
+@keyframes unfold{to{transform:rotateX(160deg);z-index:0}}
+@keyframes unseal{to{opacity:0;scale:.75}}
+@keyframes draw-letter{to{transform:translateY(-38%)}}
+.invite-photo{min-height:clamp(175px,35vw,335px);margin-bottom:24px}
+.invite-actions{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:14px}
+.invite-tools{display:flex;justify-content:center;gap:16px;flex-wrap:wrap}
+.quiet-button{padding:4px 0;border:0;background:none;color:var(--gold);text-decoration:underline;text-underline-offset:4px;font-weight:500}
+</style>
+<body>
+<div class="wrap">
+<header class="top"><a href="#home" class="mark" aria-label="Kevin and Amber home">K &amp; A</a><a id="back" href="#home" hidden>Back to Home</a></header>
+<main id="app"></main>
+<footer class="foot"><span>Kevin &amp; Amber · 2027</span><span id="credits"></span><a href="./planning/">Planning Login</a></footer>
+</div>
+<script>
+const photos = {
+  taiwan: { image:'https://floraiwedding.com/wp-content/uploads/2023/02/2023021615523491.jpg', source:'https://floraiwedding.com/45637/', credit:'Taiwan venue photography' },
+  bali: { image:'https://files-r2.ayana.com/media/84793e3d-3049-439b-b6ea-526e7cb581ff/hero_pc.webp', source:'https://www.ayana.com/bali/weddings/tresna-chapel/', credit:'AYANA venue photography' }
+};
+const venues = {
+  taiwan: {title:'Taiwan Family Banquet', city:'Taiwan', date:'April 18, 2027', iso:'2027-04-18', name:'大院子玻璃屋餐廳', address:'No. 10, Lane 248, Section 1, Heping East Road, Da’an District, Taipei', query:'大院子玻璃屋餐廳 台北市大安區和平東路一段248巷10號', guide:'Getting Here'},
+  bali: {title:'Bali Destination Wedding', city:'Bali', date:'October 12, 2027', iso:'2027-10-12', name:'TRESNA Chapel, AYANA Bali', address:'Jimbaran, Bali, Indonesia', query:'TRESNA Chapel AYANA Bali', guide:'Travel Guide'}
+};
+const roomGroups = [
+  {hotel:'RIMBA',image:'https://files-r2.ayana.com/r/03-chapters-images-15_EpoOyA.webp',href:'https://www.ayana.com/bali/rimba-by-ayana/', rooms:[['Resort View Room',165,'199.65']]},
+  {hotel:'AYANA Segara',image:'https://files-r2.ayana.com/r/02-chapters-images-09_NZq9JQ.webp',href:'https://www.ayana.com/bali/ayana-segara/', rooms:[['Resort View Room',240,'290.40'],['Ocean View Room',256,'309.76']]},
+  {hotel:'AYANA Resort',image:'https://files-r2.ayana.com/r/02-chapters-images-13_1BT7QA.webp',href:'https://www.ayana.com/bali/ayana-resort/', rooms:[['Resort View Room',248,'300.08'],['Ocean View Room',264,'319.44']]},
+  {hotel:'AYANA Villas',image:'https://files-r2.ayana.com/r/03-chapters-images-04_Xe_mYw.webp',href:'https://www.ayana.com/bali/ayana-villas/', rooms:[['1BR Ocean View Villa',735,'889.35'],['1BR Ocean Front Villa',920,'1,113.20']]}
+];
+const app = document.querySelector('#app');
+const photo = (key,alt='') => `<img src="${photos[key].image}" alt="${alt}" referrerpolicy="no-referrer" onerror="this.hidden=true">`;
+const dateToday = () => {
+  const parts = new Intl.DateTimeFormat('en',{timeZone:'Asia/Taipei',year:'numeric',month:'numeric',day:'numeric'}).formatToParts(new Date());
+  const value = key => Number(parts.find(part => part.type === key).value);
+  return Date.UTC(value('year'),value('month')-1,value('day'));
+};
+const remaining = iso => Math.max(0,(Date.parse(iso)-dateToday())/86400000);
+const maps = venue => 'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(venue.query);
+const out = (href,label,cls='') => `<a class="${cls}" href="${href}" target="_blank" rel="noopener noreferrer">${label}</a>`;
+const timeline = entries => `<ul class="timeline">${entries.map(([time,text])=>`<li><strong>${time}</strong> ${text}</li>`).join('')}</ul>`;
+const title = text => `<h2 id="section-title" tabindex="-1">${text}</h2>`;
+function home() {
+  return `<section class="home-intro"><h1>Kevin &amp; Amber</h1><p>TWO CELEBRATIONS. ONE STORY.</p></section>
+  <div class="choices">${Object.entries(venues).map(([key,v])=>`<a class="choice photo" href="#${key}/map">${photo(key)}<h2>${v.city}</h2><time datetime="${v.iso}">${v.date}</time><span class="number" data-countdown="${v.iso}">${remaining(v.iso)}</span><small>Days to go</small><span class="link">Explore ${v.city}</span></a>`).join('')}</div>`;
+}
+function venueMap(v) {
+  return `${title('Venue &amp; Map')}<div class="split">
+    <iframe class="map" title="Google Maps for ${v.city} venue" src="https://maps.google.com/maps?q=${encodeURIComponent(v.query)}&amp;output=embed" loading="lazy" referrerpolicy="no-referrer"></iframe>
+    <div class="box"><h3>${v.name}</h3><p>${v.address}</p><p>${v.city==='Taiwan'?'台北市大安區和平東路一段248巷10號1樓':'Ceremony at TRESNA Chapel · Dinner at Courtyard'}</p>${out(maps(v),'Open in Google Maps','button')}</div></div>`;
+}
+function travel(key) {
+  return key==='taiwan'
+    ? `${title('Getting Here')}<div class="split"><section class="box"><h3>MRT</h3><p>Taipower Building Station, Exit 2. Allow about 8 minutes on foot.</p><p lang="zh-Hant">台電大樓站 2 號出口</p></section><section class="box"><h3>Parking</h3><p>Nearby paid options include 禾典停車場（溫州站）and Hi PARKING 辛亥路高架橋下停車場.</p>${out(maps(venues.taiwan),'Get directions')}</section></div>`
+    : `${title('Travel Guide')}<div class="split"><section class="box"><h3>Arrival &amp; airport transfers</h3><p>We suggest arriving October 11. Airport transfer arrangements will be shared closer to the wedding.</p>${out('https://www.ayana.com/bali/access/','AYANA access guide')}</section><section class="box"><h3>Exploring AYANA</h3><p>Browse dining and resort activities. Check passport and entry requirements before travel.</p>${out('https://www.ayana.com/bali/','Explore AYANA Bali')}</section></div>`;
+}
+function itinerary(key) {
+  return key==='taiwan'
+    ? `${title('Itinerary')}<div class="box"><p class="muted">Provisional times, pending venue confirmation.</p>${timeline([['11:00 AM','Guest welcome'],['12:00 PM','Family banquet']])}</div>`
+    : `${title('Itinerary')}<div class="box"><p class="muted">All times are local to Bali. Arrival and departure days are suggestions.</p>${timeline([['October 11','Arrival and check-in'],['5:30–6:30 PM','Wedding ceremony · TRESNA Chapel'],['6:30–7:00 PM','Cocktail reception'],['7:00–10:00 PM','Wedding dinner · Courtyard'],['October 13','Breakfast and check-out']])}</div>`;
+}
+function hotels() {
+  return `${title('Hotels')}<p class="muted">Reference rates per room, per night. Breakfast, availability and final charges are subject to hotel confirmation.</p><label class="filter">Filter by hotel<select id="hotel-filter"><option value="all">All hotels</option>${roomGroups.map(({hotel})=>`<option>${hotel}</option>`).join('')}</select></label><div class="rooms">${roomGroups.map(group=>`<section class="box" data-hotel="${group.hotel}"><a class="hotel-thumb" href="${group.href}" target="_blank" rel="noopener noreferrer" aria-label="See ${group.hotel} on AYANA's website"><img src="${group.image}" alt="${group.hotel} property photo" loading="lazy" decoding="async" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><span class="hotel-photo-fallback" hidden>View official hotel photos</span></a><h3>${group.hotel}</h3>${group.rooms.map(([name,rate,net])=>`<p>${name}<br><strong>USD ${rate}++</strong> <span class="muted">· est. USD ${net} net</span></p>`).join('')}${out(group.href,'View hotel photos &amp; details')}</section>`).join('')}</div>`;
+}
+function invitation(key,v) {
+  return `${title('Invitation')}
+    <div class="envelope-stage" id="envelope-stage">
+      <button type="button" class="envelope" id="open-envelope" aria-label="Open Invitation">
+        <span class="envelope-letter" aria-hidden="true">Kevin &amp; Amber</span>
+        <span class="envelope-flap" aria-hidden="true"></span>
+        <span class="envelope-seal" aria-hidden="true">K &amp; A</span>
+      </button>
+      <div class="invite-tools"><button type="button" class="quiet-button" id="open-invitation">Open Invitation</button><button type="button" class="quiet-button" id="skip-invitation">Skip Animation</button></div>
+    </div>
+    <div class="invite" id="opened-invitation" hidden>
+      <div class="invite-photo photo">${photo(key,v.name)}</div>
+      <small>${v.title}</small><h2 tabindex="-1" id="invite-heading">Kevin &amp; Amber</h2>
+      <p>We would love to celebrate with you.</p><p>${v.date}<br>${v.name}</p>
+      <div class="invite-actions"><a class="button" href="#${key}/rsvp">RSVP</a><a href="#${key}/map">Venue &amp; Map</a></div>
+      <p><button type="button" class="quiet-button" id="replay-invitation">Replay Opening</button></p>
+    </div>`;
+}
+function bindInvitation() {
+  const stage = document.querySelector('#envelope-stage');
+  if (!stage) return;
+  const envelope = document.querySelector('#open-envelope');
+  const open = document.querySelector('#open-invitation');
+  const skip = document.querySelector('#skip-invitation');
+  const card = document.querySelector('#opened-invitation');
+  let timer;
+  function reveal() {
+    clearTimeout(timer);
+    stage.hidden = true;
+    card.hidden = false;
+    document.querySelector('#invite-heading').focus({preventScroll:true});
+  }
+  function play() {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return reveal();
+    if (envelope.classList.contains('is-opening')) return;
+    envelope.classList.add('is-opening');
+    timer = setTimeout(reveal, 1000);
+  }
+  envelope.addEventListener('click',play);
+  open.addEventListener('click',play);
+  skip.addEventListener('click',reveal);
+  document.querySelector('#replay-invitation').addEventListener('click',() => {
+    card.hidden = true;
+    stage.hidden = false;
+    envelope.classList.remove('is-opening');
+    envelope.focus({preventScroll:true});
+  });
+  window.addEventListener('hashchange',() => clearTimeout(timer),{once:true});
+}
+function rsvp(key) {
+  return `${title('RSVP')}<div class="box"><p class="muted">Preview form. Use sample details only. Nothing is sent or saved.</p>
+  <form id="rsvp"><label>Guest name<input name="guest" required autocomplete="off"></label><fieldset><legend>Will you attend?</legend>
+    <label><input type="radio" name="attendance" value="yes" required>Joyfully accepts</label>
+    <label><input type="radio" name="attendance" value="no">Regretfully declines</label></fieldset>
+    <div class="details" id="attending" hidden>
+      <label>Adults, including yourself<input type="number" name="adults" min="1" value="1" disabled></label>
+      <label>Children<input type="number" name="children" min="0" value="0" disabled></label>
+      ${key==='taiwan'?'<label>High chairs needed<input type="number" name="chairs" min="0" value="0" disabled></label>':'<fieldset><legend>Travel assistance</legend><label><input name="hotel" type="checkbox" disabled>Accommodation</label><label><input name="transfer" type="checkbox" disabled>Airport transfer</label></fieldset>'}
+      <label>Dietary requirements (optional)<textarea name="diet" rows="2" disabled></textarea></label>
+    </div>
+    <button type="submit">Preview Reply</button><p id="rsvp-status" role="status"></p>
+  </form></div>`;
+}
+function faq() {
+  return `${title('FAQ')}<div class="details"><details><summary>When should I arrive?</summary><p>We suggest arriving October 11.</p></details><details><summary>Is my room reserved when I RSVP?</summary><p>Room arrangements are confirmed separately by the couple.</p></details><details><summary>Can I provide dietary requirements?</summary><p>Yes. Use the dietary requirements field in RSVP.</p></details></div>`;
+}
+function eventPage(key, requested) {
+  const v = venues[key];
+  const sections = {map:['Venue & Map',()=>venueMap(v)], travel:[v.guide,()=>travel(key)], itinerary:['Itinerary',()=>itinerary(key)], ...(key==='bali'?{hotels:['Hotels',hotels]}:{}), invitation:['Invitation',()=>invitation(key,v)], rsvp:['RSVP',()=>rsvp(key)], ...(key==='bali'?{faq:['FAQ',faq]}:{})};
+  const selected = Object.hasOwn(sections,requested)?requested:'map';
+  return `<div class="layout"><nav class="side" aria-label="${v.city} sections">${Object.entries(sections).map(([id,[label]])=>`<a href="#${key}/${id}"${id===selected?' aria-current="page"':''}>${label}</a>`).join('')}</nav><div><header class="hero photo">${photo(key)}<small>Kevin &amp; Amber</small><h1>${v.title}</h1><time datetime="${v.iso}">${v.date}</time></header><section class="section">${sections[selected][1]()}</section></div></div>`;
+}
+function render() {
+  const legacySections = {Celebrations:'home', Itinerary:'bali/itinerary', Hotels:'bali/hotels', 'Travel-Guide':'bali/travel', FAQ:'bali/faq'};
+  const hash = location.hash.slice(1);
+  const [route, section] = (legacySections[hash] || hash).split('/');
+  document.querySelector('#back').hidden = !Object.hasOwn(venues,route);
+  document.querySelector('#credits').innerHTML = Object.values(photos).map(p=>out(p.source,p.credit,'credit')).join(' · ');
+  app.innerHTML = Object.hasOwn(venues,route) ? eventPage(route,section) : home();
+  const active = document.querySelector('.side [aria-current]');
+  if (active && window.innerWidth<=720) active.scrollIntoView({block:'nearest',inline:'nearest'});
+  bindInvitation();
+  const filter = document.querySelector('#hotel-filter');
+  if (filter) filter.addEventListener('change',() => {
+    document.querySelectorAll('[data-hotel]').forEach(card => {card.hidden = filter.value !== 'all' && card.dataset.hotel !== filter.value;});
+  });
+  const form = document.querySelector('#rsvp');
+  if (form) {
+    form.addEventListener('change',() => {
+      const attending = form.elements.attendance.value==='yes';
+      document.querySelector('#attending').hidden = !attending;
+      document.querySelectorAll('#attending input, #attending textarea').forEach(field => {field.disabled = !attending;});
+      document.querySelector('#rsvp-status').textContent = '';
+    });
+    form.addEventListener('submit',event => {
+      event.preventDefault();
+      document.querySelector('#rsvp-status').textContent = 'Preview complete. No response was sent.';
+    });
+  }
+}
+window.addEventListener('hashchange',() => {render();window.scrollTo(0,0);document.querySelector('#section-title')?.focus({preventScroll:true});});
+setInterval(()=>document.querySelectorAll('[data-countdown]').forEach(el=>{el.textContent=remaining(el.dataset.countdown);}),60000);
+render();
+</script>
+</body>
+</html>

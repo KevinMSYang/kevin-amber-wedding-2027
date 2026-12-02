@@ -2,3 +2,8 @@
 
 .photo-slot{margin:0 0 12px;overflow:hidden;border-radius:12px;background:var(--sage)}.photo-slot a{display:block;text-decoration:none}.photo-slot img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}.photo-slot img[hidden],.photo-fallback[hidden]{display:none}.photo-fallback{display:grid;place-items:center;min-height:150px;padding:25px;text-align:center;background:linear-gradient(135deg,var(--sage),#eee3ce)}.photo-slot figcaption{padding:6px 12px;font-size:12px;color:var(--green)}
 .guest-nav a{padding:.6rem;color:inherit;white-space:nowrap}.metric-link{background:none;border:0;text-align:left;padding:0;color:inherit;width:100%}h2[id]{scroll-margin-top:90px}
+
+.planning-login{max-width:420px;margin:40px auto}
+.planning-login form{display:grid;gap:10px}
+.planning-login input{min-width:0;padding:10px;font:inherit}
+#planning-login-status{margin:0}
