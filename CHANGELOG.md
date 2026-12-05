@@ -1,3 +1,9 @@
+# Guest Portal · 2026-12-05
+
+- Published the approved Taiwan design, venue photos, and banquet itinerary.
+- Connected Taiwan RSVP to a private Google Sheet via Apps Script with click and receipt timestamps.
+- Source: approved local HTML preview. Existing Excel-derived data remains at V4.
+
 # Guest Preview
 
 - Added English-first Taiwan and Bali guest pages, live countdowns, venue maps, hotel photos and animated invitations.
