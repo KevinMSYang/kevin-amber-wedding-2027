@@ -151,7 +151,8 @@ body .button,body button[type="submit"]{background:var(--gold);color:#fffaf4}
   from{opacity:0;transform:translateY(.28em)}
   to{opacity:1;transform:translateY(0)}
 }
-.top-message{font:italic clamp(1.15rem,3.5vw,1.65rem)/1.2 var(--serif)}
+.top-message{font:italic 700 clamp(1.35rem,4.3vw,1.95rem)/1.2 var(--serif)}
+body .side a{font-weight:700}
 .top .mark{flex:none}
 .foot .planning-link{grid-column:3;justify-self:end}
 .planning-link{display:grid;place-items:center;width:44px;height:44px;color:var(--muted)}
@@ -176,13 +177,11 @@ body .side a[aria-current="page"]{
   border:1px solid #6f263d3d;
   border-radius:12px;
 }
+.taiwan-venue .map-card{align-self:start}
 .taiwan-venue .map{
-  --media-inset:calc(var(--card-inset) + var(--card-padding) + 1px);
-  width:calc(100% - 2 * var(--media-inset));
-  margin-inline:auto;
+  display:block;
   min-height:0;
   aspect-ratio:2/1;
-  align-self:start;
   border-radius:12px;
 }
 @media (max-width:720px){
@@ -240,8 +239,9 @@ function home() {
   <div class="choices">${Object.entries(venues).map(([key,v])=>`<a class="choice photo" href="#${key}/map">${photo(key)}<h2>${v.city}</h2>${key==='taiwan'?zh('台灣家宴'):''}<time datetime="${v.iso}">${v.date}</time><span class="number" data-countdown="${v.iso}">${remaining(v.iso)}</span><small>Days to go</small><span class="link">Explore ${v.city}</span></a>`).join('')}</div>`;
 }
 function venueMap(v) {
+  const map = `<iframe class="map" title="Google Maps for ${v.city} venue" src="https://maps.google.com/maps?q=${encodeURIComponent(v.query)}&amp;output=embed" loading="lazy" referrerpolicy="no-referrer"></iframe>`;
   return `${title('Venue &amp; Map','venue-heading')}<div class="split${v.city==='Taiwan'?' taiwan-venue':''}">
-    <iframe class="map" title="Google Maps for ${v.city} venue" src="https://maps.google.com/maps?q=${encodeURIComponent(v.query)}&amp;output=embed" loading="lazy" referrerpolicy="no-referrer"></iframe>
+    ${v.city==='Taiwan'?`<div class="box map-card">${map}</div>`:map}
     <div class="box">${v.city==='Taiwan'?`<img class="venue-card-image" src="${photos.taiwan.image}" alt="大院子玻璃屋餐廳實景" loading="lazy" referrerpolicy="no-referrer" onerror="this.hidden=true">`:''}<h3>${v.name}</h3><p>${v.address}</p><p>${v.city==='Taiwan'?'台北市大安區和平東路一段248巷10號1樓':'Ceremony at TRESNA Chapel · Dinner at Courtyard'}</p>${out(maps(v),'Open in Google Maps','button')}</div></div>`;
 }
 function travel(key) {
