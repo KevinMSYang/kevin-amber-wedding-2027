@@ -1,7 +1,7 @@
 // This is a browser-only deterrent. The static JSON remains publicly accessible.
 const planningLogin = {
-  username: 'planning',
-  digest: '01f903d2e82cf78705e294c30f1c365e53a690dea78fa1b2e409301ec28e9eb5',
+  username: 'admin',
+  digest: '53e46c4132de338842fb11b7e9367b16db317ac465f0008df882395402c525c3',
 };
 let planningUnlocked = false;
 

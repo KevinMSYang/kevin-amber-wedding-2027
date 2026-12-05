@@ -69,6 +69,18 @@ body .button,body button[type="submit"]{background:var(--gold);color:#fffaf4}
 .venue-travel{margin-top:28px}
 .photo-heart{display:block;width:40px;height:40px;background-image:var(--heart-source);background-repeat:no-repeat;background-size:434.4px 579.2px;background-position:-48px -126px}
 .mark:hover .photo-heart{transform:rotate(-8deg)}
+.choices{
+  width:min(860px,calc(100% - clamp(20px,6vw,56px)));
+  margin-inline:auto;
+}
+.choices .choice{
+  min-height:clamp(280px,31vw,340px);
+  padding:clamp(14px,2.4vw,22px);
+}
+@media (max-width:720px){
+  .choices{max-width:480px;grid-template-columns:minmax(0,1fr)}
+  .choices .choice{min-height:clamp(230px,62vw,260px)}
+}
 .choice,.hero.photo{color:#fff5e4}
 .choice small,.choice .link,.hero.photo small{color:#f1d8b8}
 .envelope-stage .quiet-button,.invite .quiet-button{color:var(--gold)}
@@ -111,13 +123,85 @@ body .button,body button[type="submit"]{background:var(--gold);color:#fffaf4}
 }
 #rsvp #diet-details{display:grid;width:100%;margin:10px 0 0}
 #diet-details .field-caption{white-space:nowrap}
-.top{justify-content:flex-end}
+.top{justify-content:center;gap:6px}
+.foot{
+  display:grid;
+  grid-template-columns:44px minmax(0,1fr) 44px;
+  gap:4px;
+}
+.top-message,.footer-countdown{grid-column:2;text-align:center;margin:0;color:var(--gold)}
+.footer-countdown{
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  align-items:flex-start;
+  gap:10px 24px;
+}
+.footer-event{display:grid;justify-items:center;gap:2px}
+.footer-event-name{font-size:.88rem}
+.footer-days{display:flex;align-items:baseline;gap:.35em;white-space:nowrap}
+.footer-days strong{
+  font:clamp(1.55rem,5vw,2.2rem)/1 var(--serif);
+  font-variant-numeric:tabular-nums;
+}
+@media (prefers-reduced-motion:no-preference){
+  .footer-days strong{animation:countdown-arrive .55s ease-out both}
+}
+@keyframes countdown-arrive{
+  from{opacity:0;transform:translateY(.28em)}
+  to{opacity:1;transform:translateY(0)}
+}
+.top-message{font:italic clamp(1.15rem,3.5vw,1.65rem)/1.2 var(--serif)}
+.top .mark{flex:none}
+.foot .planning-link{grid-column:3;justify-self:end}
+.planning-link{display:grid;place-items:center;width:44px;height:44px;color:var(--muted)}
+.planning-link svg{width:16px;height:16px;opacity:.72}
+body .side a[aria-current="page"]{
+  background:#6f263d14;
+  border-radius:7px;
+  text-decoration:none;
+}
+#section-title:focus{outline:none}
+.venue-heading,.section-heading-centered{text-align:center}
+.venue-travel>.venue-heading{font-size:var(--venue-heading-size)}
+#section-title.venue-heading{font-size:var(--venue-heading-size)}
+.section{--venue-heading-size:clamp(1.6rem,4vw,2.2rem)}
+.section{
+  --card-inset:clamp(8px, 2.5vw, 16px);
+  --card-padding:clamp(12px, 2.6vw, 20px);
+}
+.section .box,.section .invite{
+  margin-inline:var(--card-inset);
+  padding:var(--card-padding);
+  border:1px solid #6f263d3d;
+  border-radius:12px;
+}
+.taiwan-venue .map{
+  --media-inset:calc(var(--card-inset) + var(--card-padding) + 1px);
+  width:calc(100% - 2 * var(--media-inset));
+  margin-inline:auto;
+  min-height:0;
+  aspect-ratio:2/1;
+  align-self:start;
+  border-radius:12px;
+}
+@media (max-width:720px){
+  .timeline li{display:grid;gap:3px}
+  .timeline strong{min-width:0}
+}
 </style>
 <body>
 <div class="wrap ribbon-frame">
-<header class="top"><a href="#home" class="mark" aria-label="Back to Home · 返回首頁"><span class="photo-heart" aria-hidden="true"></span></a></header>
+<header class="top"><p class="top-message">We’re tying the knot!</p><a href="#home" class="mark" aria-label="Back to Home · 返回首頁"><span class="photo-heart" aria-hidden="true"></span></a></header>
 <main id="app"></main>
-<footer class="foot"><span>Kevin &amp; Amber · 2027</span><a href="./planning/">Planning Login</a></footer>
+<footer class="foot">
+  <p class="footer-countdown" id="footer-countdown"></p>
+  <a class="planning-link" href="./planning/" aria-label="Planning Login" title="Planning Login">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+      <rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 4v3"/>
+    </svg>
+  </a>
+</footer>
 </div>
 <script>
 const taiwanRsvpEndpoint = "https://script.google.com/macros/s/AKfycbwxNu0ggt74DHP_nMI0q7y8zozIV4gHrqxmJMhTCPJ8Bl_nWGrH_IGcO0iKmuGsbuil/exec";
@@ -146,8 +230,8 @@ const dateToday = () => {
 const remaining = iso => Math.max(0,(Date.parse(iso)-dateToday())/86400000);
 const maps = venue => 'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(venue.query);
 const out = (href,label,cls='') => `<a class="${cls}" href="${href}" target="_blank" rel="noopener noreferrer">${label}</a>`;
-const timeline = entries => `<ul class="timeline">${entries.map(([time,text])=>`<li><strong>${time}</strong> ${text}</li>`).join('')}</ul>`;
-const title = text => `<h2 id="section-title" tabindex="-1">${text}</h2>`;
+const timeline = entries => `<ul class="timeline">${entries.map(([time,text])=>`<li><strong>${time}</strong> <span>${text}</span></li>`).join('')}</ul>`;
+const title = (text, className = '') => `<h2 id="section-title" class="${className}" tabindex="-1">${text}</h2>`;
 const taiwanLabels = {map:'地點與地圖',itinerary:'宴客流程',rsvp:'出席回覆'};
 const zh = text => `<span lang="zh-Hant" class="zh-secondary">${text}</span>`;
 const taiwanDate = '2027 年 4 月 18 日（日）';
@@ -156,19 +240,19 @@ function home() {
   <div class="choices">${Object.entries(venues).map(([key,v])=>`<a class="choice photo" href="#${key}/map">${photo(key)}<h2>${v.city}</h2>${key==='taiwan'?zh('台灣家宴'):''}<time datetime="${v.iso}">${v.date}</time><span class="number" data-countdown="${v.iso}">${remaining(v.iso)}</span><small>Days to go</small><span class="link">Explore ${v.city}</span></a>`).join('')}</div>`;
 }
 function venueMap(v) {
-  return `${title('Venue &amp; Map')}<div class="split">
+  return `${title('Venue &amp; Map','venue-heading')}<div class="split${v.city==='Taiwan'?' taiwan-venue':''}">
     <iframe class="map" title="Google Maps for ${v.city} venue" src="https://maps.google.com/maps?q=${encodeURIComponent(v.query)}&amp;output=embed" loading="lazy" referrerpolicy="no-referrer"></iframe>
     <div class="box">${v.city==='Taiwan'?`<img class="venue-card-image" src="${photos.taiwan.image}" alt="大院子玻璃屋餐廳實景" loading="lazy" referrerpolicy="no-referrer" onerror="this.hidden=true">`:''}<h3>${v.name}</h3><p>${v.address}</p><p>${v.city==='Taiwan'?'台北市大安區和平東路一段248巷10號1樓':'Ceremony at TRESNA Chapel · Dinner at Courtyard'}</p>${out(maps(v),'Open in Google Maps','button')}</div></div>`;
 }
 function travel(key) {
   return key==='taiwan'
-    ? `<h3>Getting Here</h3><div class="split"><section class="box"><h3>MRT</h3><p>Taipower Building Station, Exit 2. Allow about 8 minutes on foot.</p><p lang="zh-Hant">台電大樓站 2 號出口，步行約 8 分鐘。</p></section><section class="box"><h3>Parking</h3><p>Nearby paid options include 禾典停車場（溫州站）and Hi PARKING 辛亥路高架橋下停車場.</p>${out(maps(venues.taiwan),'Get Directions')}</section></div>`
+    ? `<h2 class="venue-heading">Getting Here</h2><div class="split"><section class="box"><h3>MRT</h3><p>Taipower Building Station, Exit 2. Allow about 8 minutes on foot.</p><p lang="zh-Hant">台電大樓站 2 號出口，步行約 8 分鐘。</p></section><section class="box"><h3>Parking</h3><p>Nearby paid options include 禾典停車場（溫州站）and Hi PARKING 辛亥路高架橋下停車場.</p></section></div>`
     : `${title('Travel Guide')}<div class="split"><section class="box"><h3>Arrival &amp; airport transfers</h3><p>We suggest arriving October 11. Airport transfer arrangements will be shared closer to the wedding.</p>${out('https://www.ayana.com/bali/access/','AYANA access guide')}</section><section class="box"><h3>Exploring AYANA</h3><p>Browse dining and resort activities. Check passport and entry requirements before travel.</p>${out('https://www.ayana.com/bali/','Explore AYANA Bali')}</section></div>`;
 }
 function itinerary(key) {
   return key==='taiwan'
-    ? `${title('Itinerary')}<div class="box">${timeline([['11:00 AM','Guest Welcome · 賓客報到、迎賓合影'],['12:00 PM','Family Banquet Begins · 午宴開席'],['2:00 PM','Banquet Ends · 全體合影、送客']])}</div>`
-    : `${title('Itinerary')}<div class="box"><p class="muted">All times are local to Bali. Arrival and departure days are suggestions.</p>${timeline([['October 11','Arrival and check-in'],['5:30–6:30 PM','Wedding ceremony · TRESNA Chapel'],['6:30–7:00 PM','Cocktail reception'],['7:00–10:00 PM','Wedding dinner · Courtyard'],['October 13','Breakfast and check-out']])}</div>`;
+    ? `${title('Itinerary','section-heading-centered')}<div class="box">${timeline([['11:00 AM','Guest Welcome · 賓客報到、迎賓合影'],['12:00 PM','Family Banquet Begins · 午宴開席'],['2:00 PM','Banquet Ends · 全體合影、送客']])}</div>`
+    : `${title('Itinerary','section-heading-centered')}<div class="box"><p class="muted">All times are local to Bali. Arrival and departure days are suggestions.</p>${timeline([['October 11','Arrival and check-in'],['5:30–6:30 PM','Wedding ceremony · TRESNA Chapel'],['6:30–7:00 PM','Cocktail reception'],['7:00–10:00 PM','Wedding dinner · Courtyard'],['October 13','Breakfast and check-out']])}</div>`;
 }
 function hotels() {
   return `${title('Hotels')}<p class="muted">Reference rates per room, per night. Breakfast, availability and final charges are subject to hotel confirmation.</p><label class="filter">Filter by hotel<select id="hotel-filter"><option value="all">All hotels</option>${roomGroups.map(({hotel})=>`<option>${hotel}</option>`).join('')}</select></label><div class="rooms">${roomGroups.map(group=>`<section class="box" data-hotel="${group.hotel}"><a class="hotel-thumb" href="${group.href}" target="_blank" rel="noopener noreferrer" aria-label="See ${group.hotel} on AYANA's website"><img src="${group.image}" alt="${group.hotel} property photo" loading="lazy" decoding="async" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><span class="hotel-photo-fallback" hidden>View official hotel photos</span></a><h3>${group.hotel}</h3>${group.rooms.map(([name,rate,net])=>`<p>${name}<br><strong>USD ${rate}++</strong> <span class="muted">· est. USD ${net} net</span></p>`).join('')}${out(group.href,'View hotel photos &amp; details')}</section>`).join('')}</div>`;
@@ -240,7 +324,7 @@ function taiwanReplyFields() {
     <label><span class="field-caption">手機號碼（選填） Phone</span><input name="contact" type="tel" autocomplete="off" disabled></label>`;
 }
 function rsvp(key) {
-  return `${title('RSVP')}<div class="box">${key==='taiwan'?'':'<p class="muted">Preview form. Use sample details only. Nothing is sent or saved.</p>'}
+  return `${title('RSVP','section-heading-centered')}<div class="box">${key==='taiwan'?'':'<p class="muted">Preview form. Use sample details only. Nothing is sent or saved.</p>'}
   <form id="rsvp"><label><span class="field-caption">${key==='taiwan'?'姓名 Guest Name':'Guest name'}</span><input name="guest" required autocomplete="off"></label><fieldset><legend>${key==='taiwan'?'是否出席 Will you attend?':'Will you attend?'}</legend>
     <label class="rsvp-choice"><input type="radio" name="attendance" value="yes" required><span>${key==='taiwan'?'會出席 Attending':'Joyfully accepts'}</span></label>
     <label class="rsvp-choice"><input type="radio" name="attendance" value="no"><span>${key==='taiwan'?'不克出席 Declining':'Regretfully declines'}</span></label></fieldset>
@@ -319,6 +403,9 @@ function render() {
   } else {
     app.innerHTML = Object.hasOwn(venues,route) ? eventPage(route,section) : home();
   }
+  const events = Object.hasOwn(venues,route) ? [venues[route]] : Object.values(venues);
+  document.querySelector('#footer-countdown').innerHTML = events.map(({title,iso}) =>
+    `<span class="footer-event"><span class="footer-event-name">${title}</span><span class="footer-days"><strong data-countdown="${iso}">${remaining(iso)}</strong> days to go</span></span>`).join('');
   styleTraditionalChinese(app);
   const active = document.querySelector('.side [aria-current]');
   if (active && window.innerWidth<=720) active.scrollIntoView({block:'nearest',inline:'nearest'});
