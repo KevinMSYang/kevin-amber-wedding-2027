@@ -92,7 +92,22 @@ body .button,body button[type="submit"]{background:var(--gold);color:#fffaf4}
 #rsvp .field-caption{display:inline}
 #rsvp .rsvp-choice{display:inline-flex;align-items:baseline;gap:7px;margin:4px 12px 4px 0}
 #rsvp .rsvp-choice input{flex:none}
-@media(max-width:720px){.ribbon-frame{width:calc(100% - 14px);margin-block:9px}}
+@media (max-width: 720px) {
+  .ribbon-frame {
+    width: calc(100% - 12px);
+    margin-block: 7px;
+    padding: clamp(16px, 4.8vw, 30px) clamp(10px, 3.2vw, 20px);
+  }
+  .ribbon-frame::before {
+    border-image-width: clamp(26px, 8vw, 52px);
+  }
+  .ribbon-frame .layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .ribbon-frame .side {
+    justify-content: safe center;
+  }
+}
 #rsvp #diet-details{display:grid;width:100%;margin:10px 0 0}
 #diet-details .field-caption{white-space:nowrap}
 .top{justify-content:flex-end}
