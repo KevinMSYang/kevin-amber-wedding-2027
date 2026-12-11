@@ -178,8 +178,8 @@ body .side a[aria-current="page"]{
   border:1px solid #6f263d3d;
   border-radius:12px;
 }
-.taiwan-venue .map-card{align-self:start}
-.taiwan-venue .map{
+.venue-media .map-card{align-self:start}
+.venue-media .map{
   display:block;
   min-height:0;
   aspect-ratio:2/1;
@@ -189,6 +189,18 @@ body .side a[aria-current="page"]{
   .timeline li{display:grid;gap:3px}
   .timeline strong{min-width:0}
 }
+
+.bali-hero{margin-inline:clamp(8px,2.5vw,16px);aspect-ratio:2/1;min-height:0;padding:clamp(12px,2.6vw,20px);border-radius:12px}
+.bali-hero h1{font-size:clamp(1.5rem,4.8vw,3.3rem)}
+.bali-travel{display:grid;gap:32px;min-width:0}
+.bali-travel h2,.bali-hotel-intro{text-align:center}
+.bali-hotel-intro{max-width:60ch;margin:.55rem auto 1rem}
+.bali-card-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-inline:var(--card-inset)}
+.bali-card{border:1px solid #6f263d3d;border-radius:12px;background:transparent;padding:var(--card-padding);min-width:0}
+.bali-card img{width:100%;aspect-ratio:2/1;object-fit:cover;display:block;border-radius:12px;margin:0 0 16px;background:#e5ded3}
+.bali-card h3{margin:0}.bali-card p{margin:.45rem 0 .75rem}
+.bali-card small,.bali-card a{color:var(--gold)}.bali-card a{text-underline-offset:4px;overflow-wrap:anywhere}
+@media(max-width:720px){.bali-card-grid{grid-template-columns:minmax(0,1fr)}}
 </style>
 <body>
 <div class="wrap ribbon-frame">
@@ -241,23 +253,48 @@ function home() {
 }
 function venueMap(v) {
   const map = `<iframe class="map" title="Google Maps for ${v.city} venue" src="https://maps.google.com/maps?q=${encodeURIComponent(v.query)}&amp;output=embed" loading="lazy" referrerpolicy="no-referrer"></iframe>`;
-  return `${title('Venue &amp; Map','venue-heading')}<div class="split${v.city==='Taiwan'?' taiwan-venue':''}">
-    ${v.city==='Taiwan'?`<div class="box map-card">${map}</div>`:map}
-    <div class="box">${v.city==='Taiwan'?`<img class="venue-card-image" src="${photos.taiwan.image}" alt="大院子玻璃屋餐廳實景" loading="lazy" referrerpolicy="no-referrer" onerror="this.hidden=true">`:''}<h3>${v.name}</h3><p>${v.address}</p><p>${v.city==='Taiwan'?'台北市大安區和平東路一段248巷10號1樓':'Ceremony at TRESNA Chapel · Dinner at Courtyard'}</p>${out(maps(v),'Open in Google Maps','button')}</div></div>`;
+  return `${title('Venue &amp; Map','venue-heading')}<div class="split venue-media">
+    <div class="box map-card">${map}</div>
+    <div class="box">${v.city==='Taiwan'?`<img class="venue-card-image" src="${photos.taiwan.image}" alt="大院子玻璃屋餐廳實景" loading="lazy" referrerpolicy="no-referrer" onerror="this.hidden=true">`:`<img class="venue-card-image" src="${photos.bali.image}" alt="TRESNA Chapel at AYANA Bali" loading="lazy" referrerpolicy="no-referrer" onerror="this.hidden=true">`}<h3>${v.name}</h3><p>${v.address}</p><p>${v.city==='Taiwan'?'台北市大安區和平東路一段248巷10號1樓':'Ceremony at TRESNA Chapel · Dinner at Courtyard'}</p>${out(maps(v),'Open in Google Maps','button')}</div></div>`;
 }
 function travel(key) {
   return key==='taiwan'
     ? `<h2 class="venue-heading">Getting Here</h2><div class="split"><section class="box"><h3>MRT</h3><p>Taipower Building Station, Exit 2. Allow about 8 minutes on foot.</p><p lang="zh-Hant">台電大樓站 2 號出口，步行約 8 分鐘。</p></section><section class="box"><h3>Parking</h3><p>Paid parking is available at Hedian Parking (Wenzhou) and Hi PARKING under the Xinhai Road overpass.</p><p lang="zh-Hant">附近的付費停車場有禾典停車場（溫州站）及 Hi PARKING 辛亥路高架橋下停車場。</p>${out('https://www.google.com/maps/place/%E7%A6%BE%E5%85%B8%E5%81%9C%E8%BB%8A%E5%A0%B4(%E6%BA%AB%E5%B7%9E%E7%AB%99)/@25.0230501,121.5315448,18.57z/data=!4m14!1m7!3m6!1s0x3442a9889c48ccc5:0xeec50f15ab7fcca8!2z56a-5YW45YGc6LuK5aC0KOa6q-W3nuermSk!8m2!3d25.0228933!4d121.5331865!16s%2Fg%2F11dflgx4zd!3m5!1s0x3442a9889c48ccc5:0xeec50f15ab7fcca8!8m2!3d25.0228933!4d121.5331865!16s%2Fg%2F11dflgx4zd','Open in Google Maps','button')}</section></div>`
-    : `${title('Travel Guide')}<div class="split"><section class="box"><h3>Arrival &amp; airport transfers</h3><p>We suggest arriving October 11. Airport transfer arrangements will be shared closer to the wedding.</p>${out('https://www.ayana.com/bali/access/','AYANA access guide')}</section><section class="box"><h3>Exploring AYANA</h3><p>Browse dining and resort activities. Check passport and entry requirements before travel.</p>${out('https://www.ayana.com/bali/','Explore AYANA Bali')}</section></div>`;
+    : `${title('Travel Guide','section-heading-centered')}
+<div class="bali-travel">
+<section><h2>Explore Bali</h2><div class="bali-card-grid"><article class="bali-card"><img src="https://www.indonesia.travel/contentassets/8324fa23362147b1880193715c48b97a/jimbaran_bann.jpg" alt="Jimbaran coastline" loading="lazy" referrerpolicy="no-referrer"><div><small>An evening</small><h3>Jimbaran</h3><p>Walk along Jimbaran Beach at sunset and stay for a grilled seafood dinner.</p><a href="https://www.indonesia.travel/uk/en/destination/bali-nusa-tenggara/bali/jimbaran" target="_blank" rel="noopener noreferrer">View Details <span aria-hidden="true">↗</span></a></div></article><article class="bali-card"><img src="https://www.indonesia.travel/contentassets/5f20de7e70b44a91926439f0a8bed179/uluwatu-banner.jpg" alt="Uluwatu coastline" loading="lazy" referrerpolicy="no-referrer"><div><small>Half a day</small><h3>Uluwatu</h3><p>Visit the clifftop temple in the afternoon and consider a sunset Kecak performance.</p><a href="https://www.indonesia.travel/gb/en/destination/bali-nusa-tenggara/bali/uluwatu/" target="_blank" rel="noopener noreferrer">View Details <span aria-hidden="true">↗</span></a></div></article><article class="bali-card"><img src="https://www.indonesia.travel/contentassets/d69d691322b240c093cd49e15ea4bbcd/ubud---tegallalang-rice-terrace-a-charm-of-the-green-in-ubud.webp" alt="Tegallalang rice terraces near Ubud" loading="lazy" referrerpolicy="no-referrer"><div><small>A full day</small><h3>Ubud &amp; Tegallalang</h3><p>Spend a day at Ubud’s markets and cafés, with a stop at the Tegallalang rice terraces.</p><a href="https://www.indonesia.travel/uk/en/destination/bali-nusa-tenggara/bali/ubud---tegallalang-rice-terrace-a-charm-of-the-green-in-ubud" target="_blank" rel="noopener noreferrer">View Details <span aria-hidden="true">↗</span></a></div></article><article class="bali-card"><img src="https://www.indonesia.travel/contentassets/7d0a6d361293460bb76d94e61cbb79ec/pantai-sanur2.jpg" alt="Sanur Beach" loading="lazy" referrerpolicy="no-referrer"><div><small>Morning outing</small><h3>Sanur Beach</h3><p>Take a sunrise walk or rent a bicycle along Sanur’s beachfront path.</p><a href="https://www.indonesia.travel/id/en/destination/bali-nusa-tenggara/bali/pantai-sanur" target="_blank" rel="noopener noreferrer">View Details <span aria-hidden="true">↗</span></a></div></article><article class="bali-card"><img src="https://www.indonesia.travel/contentassets/612d5aad93404a2ea6867b815739a261/tanah-lot.webp" alt="Tanah Lot" loading="lazy" referrerpolicy="no-referrer"><div><small>Half a day</small><h3>Tanah Lot</h3><p>See the sea temple from the shore and stay for sunset if the weather is clear.</p><a href="https://www.indonesia.travel/us/en/destination/bali-nusa-tenggara/bali/tanah-lot" target="_blank" rel="noopener noreferrer">View Details <span aria-hidden="true">↗</span></a></div></article><article class="bali-card"><img src="https://www.indonesia.travel/contentassets/12282ae5a1544f20ba7677285b14e443/activities-in-nusa-dua-bali-indonesia-travel.jpg" alt="Nusa Dua" loading="lazy" referrerpolicy="no-referrer"><div><small>Half a day</small><h3>Nusa Dua</h3><p>Pair some beach time at Geger with a visit to the Water Blow overlook if conditions allow.</p><a href="https://www.indonesia.travel/in/en/travel-ideas/adventure/8-appealing-activities-you-must-try-in-nusa-dua" target="_blank" rel="noopener noreferrer">View Details <span aria-hidden="true">↗</span></a></div></article></div></section><section><h2>Explore AYANA</h2><div class="bali-card-grid"><article class="bali-card"><img src="https://files-r2.ayana.com/media/21d8c3c9-59c7-4333-bab6-c5dee88b5a88/hero_pc.webp" alt="Kubu Beach cove" loading="lazy" referrerpolicy="no-referrer"><div><h3>Kubu Beach</h3><p>Take a walk along the white-sand cove and spend an unhurried morning by the sea.</p><a href="https://www.ayana.com/bali/experiences/kubu-beach/" target="_blank" rel="noopener noreferrer">View Details <span aria-hidden="true">↗</span></a></div></article><article class="bali-card"><img src="https://files-r2.ayana.com/media/e499bbd8-f3e1-4a07-bc7f-e812ae7ece87/hero_pc.webp" alt="SAKA Museum at AYANA" loading="lazy" referrerpolicy="no-referrer"><div><h3>SAKA Museum</h3><p>Explore Balinese traditions through art and exhibitions.</p><a href="https://www.ayana.com/bali/experiences/saka-museum/" target="_blank" rel="noopener noreferrer">View Details <span aria-hidden="true">↗</span></a></div></article><article class="bali-card"><img src="https://files-r2.ayana.com/media/90000456-7938-4cba-9b01-8c1b82316ef5/hero_pc.webp" alt="Kubu Beach Club seaside dining" loading="lazy" referrerpolicy="no-referrer"><div><h3>Kubu Beach Club</h3><p>Have Indonesian food by the beach or settle in for a sunset cocktail.</p><a href="https://www.ayana.com/bali/dining/kubu-beach-club/" target="_blank" rel="noopener noreferrer">View Details <span aria-hidden="true">↗</span></a></div></article><article class="bali-card"><img src="https://files-r2.ayana.com/r/kv1_C3IWlQ.webp" alt="Rock Bar" loading="lazy" referrerpolicy="no-referrer"><div><small>Sunset drinks</small><h3>Rock Bar</h3><p>Clifftop cocktails and tapas overlooking the Indian Ocean. Check sunset seating and reserve ahead.</p><a href="https://www.ayana.com/bali/dining/rock-bar/" target="_blank" rel="noopener noreferrer">View Details <span aria-hidden="true">↗</span></a></div></article><article class="bali-card"><img src="https://files-r2.ayana.com/media/5e4fce8d-bef2-4372-9108-9bce81d00f28/hero_pc.webp" alt="Tevana Garden" loading="lazy" referrerpolicy="no-referrer"><div><small>Garden walk</small><h3>Tevana Garden</h3><p>Wander through ponds and landscaped trails, or stop at the tea room. Access is for AYANA guests.</p><a href="https://www.ayana.com/bali/experiences/tevana/" target="_blank" rel="noopener noreferrer">View Details <span aria-hidden="true">↗</span></a></div></article><article class="bali-card"><img src="https://files-r2.ayana.com/media/711183d0-f37a-40b1-aa6c-1d6ab5b14e89/hero_pc.webp" alt="AYANA Farm" loading="lazy" referrerpolicy="no-referrer"><div><small>Family activity</small><h3>AYANA Farm</h3><p>Book a guided farm walk or a workshop to learn about Balinese ingredients.</p><a href="https://www.ayana.com/bali/experiences/ayana-farm/" target="_blank" rel="noopener noreferrer">View Details <span aria-hidden="true">↗</span></a></div></article></div></section></div>`;
 }
 function itinerary(key) {
   return key==='taiwan'
     ? `${title('Itinerary','section-heading-centered')}<div class="box">${timeline([['11:00 AM','Guest Welcome · 賓客報到、迎賓合影'],['12:00 PM','Family Banquet Begins · 午宴開席'],['2:00 PM','Banquet Ends · 全體合影、送客']])}</div>`
-    : `${title('Itinerary','section-heading-centered')}<div class="box"><p class="muted">All times are local to Bali. Arrival and departure days are suggestions.</p>${timeline([['October 11','Arrival and check-in'],['5:30–6:30 PM','Wedding ceremony · TRESNA Chapel'],['6:30–7:00 PM','Cocktail reception'],['7:00–10:00 PM','Wedding dinner · Courtyard'],['October 13','Breakfast and check-out']])}</div>`;
+    : `${title('Itinerary','section-heading-centered')}<div class="box"><p class="muted">Wedding Day · Tuesday, October 12, 2027. All times are local to Bali. Arrival and departure dates are suggestions.</p>${timeline([['October 9 or 10','Suggested arrival in Bali'],['October 11','Free day before the wedding'],['5:30–6:30 PM','Wedding ceremony · TRESNA Chapel'],['6:30–7:00 PM','Cocktail reception'],['7:00–10:00 PM','Wedding dinner · Courtyard'],['October 13','Suggested departure from Bali']])}</div>`;
 }
 function hotels() {
-  return `${title('Hotels')}<p class="muted">Reference rates per room, per night. Breakfast, availability and final charges are subject to hotel confirmation.</p><label class="filter">Filter by hotel<select id="hotel-filter"><option value="all">All hotels</option>${roomGroups.map(({hotel})=>`<option>${hotel}</option>`).join('')}</select></label><div class="rooms">${roomGroups.map(group=>`<section class="box" data-hotel="${group.hotel}"><a class="hotel-thumb" href="${group.href}" target="_blank" rel="noopener noreferrer" aria-label="See ${group.hotel} on AYANA's website"><img src="${group.image}" alt="${group.hotel} property photo" loading="lazy" decoding="async" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><span class="hotel-photo-fallback" hidden>View official hotel photos</span></a><h3>${group.hotel}</h3>${group.rooms.map(([name,rate,net])=>`<p>${name}<br><strong>USD ${rate}++</strong> <span class="muted">· est. USD ${net} net</span></p>`).join('')}${out(group.href,'View hotel photos &amp; details')}</section>`).join('')}</div>`;
+  const early = [
+    {hotel:'RIMBA by AYANA',image:roomGroups[0].image,href:roomGroups[0].href,area:'AYANA Bali',detail:'Book early nights separately if you prefer to stay within the wedding resort. Ask the hotel whether you can keep the same room if a package room is assigned.'},
+    {hotel:'InterContinental Bali Resort',image:'https://storage.guirez.com/ic-balijimbaran/Twilight-Poolside-Pavilion-Dining-jimbaran-gardens.webp',href:'https://bali.intercontinental.com/',area:'Jimbaran',detail:'A beachfront base for seafood dinners and exploring the south before moving to AYANA.'},
+    {hotel:'Alaya Resort Ubud',image:'https://alayahotels.com/wp-content/uploads/2025/11/Alaya-Ubud_Desktop-Still.jpg',href:'https://alayahotels.com/alaya-resort-ubud/',area:'Ubud',detail:'A base for markets, cafés and rice terraces before heading to AYANA.'}
+  ];
+  const card = (hotel,body) => `<article class="bali-card"><img src="${hotel.image}" alt="${hotel.hotel} property photo" loading="lazy" decoding="async" referrerpolicy="no-referrer"><div><h3>${hotel.hotel}</h3>${body}${out(hotel.href,'Official hotel website')}</div></article>`;
+  const rates = roomGroups.map(hotel => {
+    const packageNote = hotel.hotel==='RIMBA'
+      ? '<p class="muted">Wedding package rooms at RIMBA are subject to room assignment. The quoted rate below is for additional bookings.</p>'
+      : hotel.hotel==='AYANA Villas'
+      ? '<p class="muted">The package villa is reserved for the couple. Villa prices below are for additional bookings.</p>'
+      : '';
+    const roomRates = hotel.rooms.map(([name,rate,net]) =>
+      `<p>${name}<br><strong>USD ${rate}++</strong> <span class="muted">· est. USD ${net} net</span></p>`).join('');
+    return card(hotel,packageNote+roomRates);
+  }).join('');
+  return `${title('Hotels','section-heading-centered')}<div class="bali-travel">
+    <section><h2>Oct 9–10 · Early Arrival</h2><p class="bali-hotel-intro">Book the nights before October 11 separately. These are independent booking options; check live rates and availability with each hotel.</p>
+    <div class="bali-card-grid">${early.map(hotel=>card(hotel,`<p class="muted">${hotel.area}</p><p>${hotel.detail}</p>`)).join('')}</div></section>
+    <section><h2>Oct 11–12 · AYANA Stays</h2><p class="bali-hotel-intro">Check in October 11 and check out October 13. The wedding package includes a villa for the couple and ten RIMBA rooms; guest allocations will be confirmed separately.</p>
+    <p class="bali-hotel-intro muted">Additional room rates are quoted per room, per night. Prices, taxes, breakfast and availability are subject to hotel confirmation.</p>
+    <div class="bali-card-grid">${rates}</div></section>
+  </div>`;
 }
+
 function invitation(key,v) {
   return `${title('Invitation'+(key==='taiwan'?zh('電子喜帖'):''))}
     <div class="envelope-stage" id="envelope-stage">
@@ -346,7 +383,7 @@ function rsvp(key) {
   </dialog>`:''}</div>`;
 }
 function faq() {
-  return `${title('FAQ')}<div class="details"><details><summary>When should I arrive?</summary><p>We suggest arriving October 11.</p></details><details><summary>Is my room reserved when I RSVP?</summary><p>Room arrangements are confirmed separately by the couple.</p></details><details><summary>Can I provide dietary requirements?</summary><p>Yes. Use the dietary requirements field in RSVP.</p></details></div>`;
+  return `${title('FAQ')}<div class="details"><details><summary>When should I arrive?</summary><p>See the Itinerary for suggested arrival and departure dates.</p></details><details><summary>Is my room reserved when I RSVP?</summary><p>Room arrangements are confirmed separately by the couple.</p></details><details><summary>Can I provide dietary requirements?</summary><p>Yes. Use the dietary requirements field in RSVP.</p></details></div>`;
 }
 function eventPage(key, requested) {
   const v = venues[key];
@@ -368,7 +405,7 @@ function eventPage(key, requested) {
   const selected = Object.hasOwn(sections,requested)?requested:'map';
   return `<div class="layout"><nav class="side" aria-label="${v.city} sections">${Object.entries(sections).map(([id,[label]])=>`<a href="#${key}/${id}"${id===selected?' aria-current="page"':''}>${label}${key==='taiwan'?zh(taiwanLabels[id]):''}</a>`).join('')}</nav><div>${key==='taiwan'
     ? `<header class="taiwan-hero"><h1 class="sr-only">Taiwan Family Banquet · 台灣家宴</h1><img src="${taiwanHeaderPhoto}" width="1086" height="1448" alt="Kevin &amp; Amber Save the Date，2027 年 4 月 18 日（日）"></header>`
-    : `<header class="hero photo">${photo(key)}<small>Kevin &amp; Amber</small><h1>${v.title}</h1><time datetime="${v.iso}">${v.date}</time></header>`}<section class="section">${sections[selected][1]()}</section></div></div>`;
+    : `<header class="hero photo bali-hero">${photo(key)}<small>Kevin &amp; Amber</small><h1>${v.title}</h1><time datetime="${v.iso}">${v.date}</time></header>`}<section class="section">${sections[selected][1]()}</section></div></div>`;
 }
 function styleTraditionalChinese(root) {
   const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
