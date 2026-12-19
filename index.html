@@ -208,6 +208,11 @@ body .side a[aria-current="page"]{
 .bali-rsvp-group p { margin:0; }
 .bali-traveler details[open] > :not(summary) { margin-top:.55rem; }
 .bali-rsvp-group [hidden] { display:none!important; }
+
+.bali-portrait-image{width:min(100%,420px);aspect-ratio:1086/1260;overflow:hidden}
+.bali-portrait-image img{width:100%;height:auto;display:block}
+.bali-portrait time{font-family:var(--serif);font-size:clamp(1rem,3vw,1.4rem);letter-spacing:.22em;line-height:1.4;color:var(--ink);text-align:center}
+.bali-portrait p{font-family:var(--serif);font-size:1rem;margin:.35rem 0 1rem;text-align:center}
 </style>
 <body>
 <div class="wrap ribbon-frame">
@@ -506,7 +511,7 @@ function eventPage(key, requested) {
   const selected = Object.hasOwn(sections,requested)?requested:'map';
   return `<div class="layout"><nav class="side" aria-label="${v.city} sections">${Object.entries(sections).map(([id,[label]])=>`<a href="#${key}/${id}"${id===selected?' aria-current="page"':''}>${label}${key==='taiwan'?zh(taiwanLabels[id]):''}</a>`).join('')}</nav><div>${key==='taiwan'
     ? `<header class="taiwan-hero"><h1 class="sr-only">Taiwan Family Banquet · 台灣家宴</h1><img src="${taiwanHeaderPhoto}" width="1086" height="1448" alt="Kevin &amp; Amber Save the Date，2027 年 4 月 18 日（日）"></header>`
-    : `<header class="hero photo bali-hero">${photo(key)}<small>Kevin &amp; Amber</small><h1>${v.title}</h1><time datetime="${v.iso}">${v.date}</time></header>`}<section class="section">${sections[selected][1]()}</section></div></div>`;
+    : `<header class="taiwan-hero bali-portrait"><h1 class="sr-only">${v.title}</h1><div class="bali-portrait-image"><img src="${taiwanHeaderPhoto}" width="1086" height="1448" alt="Kevin &amp; Amber"></div><time datetime="${v.iso}">2027.10.12</time><p>${v.title}</p></header>`}<section class="section">${sections[selected][1]()}</section></div></div>`;
 }
 function styleTraditionalChinese(root) {
   const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
