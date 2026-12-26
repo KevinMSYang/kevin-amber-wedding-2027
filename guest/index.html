@@ -424,17 +424,6 @@ function baliVenueMap(v,map) {
         <p>Join us for dinner and celebrations outdoors after the ceremony.</p>
         <small class="venue-caption">Reception inspiration from an AYANA wedding.</small></div>
       </article>
-      <section class="bali-map-section">
-        <h2 class="venue-heading">Resort Map</h2>
-        <article class="box bali-resort-card">
-          <a class="resort-map-preview" href="../assets/images/Bali_Venue_Assets/resort-map.png" target="_blank" rel="noopener" aria-label="Open full-size AYANA resort map">
-            <img src="../assets/images/Bali_Venue_Assets/resort-map.png" alt="AYANA estate resort map showing TRESNA chapel and courtyard, AYANA Resort, Villas, Segara and RIMBA">
-            <span class="resort-map-expand">View full map ↗</span>
-          </a>
-          <p>Find the wedding venues and all four hotels within the AYANA estate.</p>
-          ${out(resortMap,'Open Interactive Map','button')}
-        </article>
-      </section>
       <section class="bali-getting-section">
         <h2 class="venue-heading">Getting Here</h2>
         <article class="box getting-here-placeholder"><p>Airport transfers and arrival details will be shared closer to the wedding.</p></article>
@@ -452,40 +441,27 @@ function venueMap(v) {
 function travel(key) {
   return key==='taiwan'
     ? `<h2 class="venue-heading">Getting Here</h2><div class="split"><section class="box"><h3>MRT</h3><p>Taipower Building Station, Exit 2. Allow about 8 minutes on foot.</p><p lang="zh-Hant">台電大樓站 2 號出口，步行約 8 分鐘。</p></section><section class="box"><h3>Parking</h3><p>Paid parking is available at Hedian Parking (Wenzhou) and Hi PARKING under the Xinhai Road overpass.</p><p lang="zh-Hant">附近的付費停車場有禾典停車場（溫州站）及 Hi PARKING 辛亥路高架橋下停車場。</p>${out('https://www.google.com/maps/place/%E7%A6%BE%E5%85%B8%E5%81%9C%E8%BB%8A%E5%A0%B4(%E6%BA%AB%E5%B7%9E%E7%AB%99)/@25.0230501,121.5315448,18.57z/data=!4m14!1m7!3m6!1s0x3442a9889c48ccc5:0xeec50f15ab7fcca8!2z56a-5YW45YGc6LuK5aC0KOa6q-W3nuermSk!8m2!3d25.0228933!4d121.5331865!16s%2Fg%2F11dflgx4zd!3m5!1s0x3442a9889c48ccc5:0xeec50f15ab7fcca8!8m2!3d25.0228933!4d121.5331865!16s%2Fg%2F11dflgx4zd','Open in Google Maps','button')}</section></div>`
-    : `${title('Travel Guide','section-heading-centered')}
-<div class="bali-travel travel-guide"><section><h2>Explore Bali</h2><div class="bali-card-grid"><article class="bali-card travel-guide-card">
- <img src="../assets/images/Bali_Travel_Assets/jimbaran.jpg" alt="Jimbaran" loading="lazy" decoding="async">
- <div class="travel-card-body"><small>2–3 hours</small><h3>Jimbaran</h3><p>Watch the sunset at Jimbaran Beach and enjoy grilled seafood by the sea.</p>
- <div class="travel-card-actions"><a class="button" href="https://www.google.com/maps/search/?api=1&amp;query=Jimbaran%20Beach%20Bali" target="_blank" rel="noopener noreferrer">Open in Google Maps</a><a class="button" href="https://www.indonesia.travel/uk/en/destination/bali-nusa-tenggara/bali/jimbaran" target="_blank" rel="noopener noreferrer">Explore Jimbaran</a></div></div>
- </article><article class="bali-card travel-guide-card">
- <img src="../assets/images/Bali_Travel_Assets/uluwatu.jpg" alt="Uluwatu" loading="lazy" decoding="async">
- <div class="travel-card-body"><small>Half day</small><h3>Uluwatu</h3><p>Visit the cliffside temple and catch a sunset Kecak performance.</p>
- <div class="travel-card-actions"><a class="button" href="https://www.google.com/maps/search/?api=1&amp;query=Uluwatu%20Temple%20Bali" target="_blank" rel="noopener noreferrer">Open in Google Maps</a><a class="button" href="https://www.indonesia.travel/gb/en/destination/bali-nusa-tenggara/bali/uluwatu/" target="_blank" rel="noopener noreferrer">Explore Uluwatu</a></div></div>
- </article><article class="bali-card travel-guide-card">
- <img src="../assets/images/Bali_Travel_Assets/ubud-tegallalang.webp" alt="Ubud &amp; Tegallalang" loading="lazy" decoding="async">
- <div class="travel-card-body"><small>Full day</small><h3>Ubud &amp; Tegallalang</h3><p>Explore markets, cafés and the Tegallalang rice terraces.</p>
- <div class="travel-card-actions"><a class="button" href="https://www.google.com/maps/search/?api=1&amp;query=Tegallalang%20Rice%20Terrace%20Bali" target="_blank" rel="noopener noreferrer">Open in Google Maps</a><a class="button" href="https://www.indonesia.travel/uk/en/destination/bali-nusa-tenggara/bali/ubud---tegallalang-rice-terrace-a-charm-of-the-green-in-ubud" target="_blank" rel="noopener noreferrer">Explore Ubud &amp; Tegallalang</a></div></div>
- </article><article class="bali-card travel-guide-card">
- <img src="../assets/images/Bali_Travel_Assets/seminyak.jpg" alt="Seminyak" loading="lazy" decoding="async">
- <div class="travel-card-body"><small>Half day</small><h3>Seminyak</h3><p>Browse boutiques, cafés and beach clubs along the coast.</p>
- <div class="travel-card-actions"><a class="button" href="https://www.google.com/maps/search/?api=1&amp;query=Seminyak%20Beach%20Bali" target="_blank" rel="noopener noreferrer">Open in Google Maps</a><a class="button" href="https://www.indonesia.travel/gb/en/destination/bali-nusa-tenggara/bali/seminyak" target="_blank" rel="noopener noreferrer">Explore Seminyak</a></div></div>
- </article><article class="bali-card travel-guide-card">
- <img src="../assets/images/Bali_Travel_Assets/canggu.jpg" alt="Canggu" loading="lazy" decoding="async">
- <div class="travel-card-body"><small>Half day</small><h3>Canggu</h3><p>Surf, explore cafés and enjoy the beach club scene.</p>
- <div class="travel-card-actions"><a class="button" href="https://www.google.com/maps/search/?api=1&amp;query=Canggu%20Beach%20Bali" target="_blank" rel="noopener noreferrer">Open in Google Maps</a><a class="button" href="https://www.indonesia.travel/id/en/destination/bali-nusa-tenggara/bali/kuta---canggu-beach" target="_blank" rel="noopener noreferrer">Explore Canggu</a></div></div>
- </article><article class="bali-card travel-guide-card">
- <img src="../assets/images/Bali_Travel_Assets/nusa-dua.jpg" alt="Nusa Dua" loading="lazy" decoding="async">
- <div class="travel-card-body"><small>Half day</small><h3>Nusa Dua</h3><p>Relax at Geger Beach or explore the coastal Water Blow viewpoint.</p>
- <div class="travel-card-actions"><a class="button" href="https://www.google.com/maps/search/?api=1&amp;query=Geger%20Beach%20Nusa%20Dua%20Bali" target="_blank" rel="noopener noreferrer">Open in Google Maps</a><a class="button" href="https://www.indonesia.travel/in/en/travel-ideas/adventure/8-appealing-activities-you-must-try-in-nusa-dua" target="_blank" rel="noopener noreferrer">Explore Nusa Dua</a></div></div>
- </article><article class="bali-card travel-guide-card">
- <img src="../assets/images/Bali_Travel_Assets/tanah-lot.webp" alt="Tanah Lot" loading="lazy" decoding="async">
- <div class="travel-card-body"><small>Half day</small><h3>Tanah Lot</h3><p>Explore the sea temple and enjoy the sunset.</p>
- <div class="travel-card-actions"><a class="button" href="https://www.google.com/maps/search/?api=1&amp;query=Tanah%20Lot%20Temple%20Bali" target="_blank" rel="noopener noreferrer">Open in Google Maps</a><a class="button" href="https://www.indonesia.travel/us/en/destination/bali-nusa-tenggara/bali/tanah-lot" target="_blank" rel="noopener noreferrer">Explore Tanah Lot</a></div></div>
- </article><article class="bali-card travel-guide-card">
- <img src="../assets/images/Bali_Travel_Assets/sanur-beach.jpg" alt="Sanur Beach" loading="lazy" decoding="async">
- <div class="travel-card-body"><small>Half day</small><h3>Sanur Beach</h3><p>Start the day with a sunrise walk or cycle along the waterfront.</p>
- <div class="travel-card-actions"><a class="button" href="https://www.google.com/maps/search/?api=1&amp;query=Sanur%20Beach%20Bali" target="_blank" rel="noopener noreferrer">Open in Google Maps</a><a class="button" href="https://www.indonesia.travel/id/en/destination/bali-nusa-tenggara/bali/pantai-sanur" target="_blank" rel="noopener noreferrer">Explore Sanur Beach</a></div></div>
- </article></div></section><section><h2>Explore AYANA</h2><section class="travel-category"><h3 class="travel-category-title">Dining &amp; Drinks</h3><div class="bali-card-grid"><article class="bali-card travel-guide-card">
+    : `${title('Your AYANA Guide','section-heading-centered')}
+<div class="bali-travel travel-guide"><section class="travel-transport" id="getting-around">
+  <h2>Getting Around AYANA</h2>
+  <article class="box transport-card bali-resort-card" id="resort-map">
+    <a class="resort-map-preview" href="../assets/images/Bali_Venue_Assets/resort-map.png" target="_blank" rel="noopener" aria-label="Open full-size AYANA resort map">
+            <img src="../assets/images/Bali_Venue_Assets/resort-map.png" alt="AYANA estate resort map showing TRESNA chapel and courtyard, AYANA Resort, Villas, Segara and RIMBA">
+            <span class="resort-map-expand">View full map ↗</span>
+          </a>
+    <p>The complimentary resort tram connects all four AYANA hotels and major facilities. Use the map to find your hotel, TRESNA Chapel and the dinner venue.</p>
+    <dl class="transport-facts">
+      <div><dt>Resort tram</dt><dd>Every 5–10 minutes, 7:00 AM – 10:00 PM</dd></div>
+      <div><dt>Other ways to get around</dt><dd>Use the AYANA app for walking directions, or ask your concierge about after-hours transport. Private buggies are available to AYANA Villas guests.</dd></div>
+    </dl>
+    <p><strong>Wedding day</strong><br>Ask your concierge for the best route to TRESNA Chapel and allow time to arrive before the 5:30 PM ceremony. Transport after dinner will be confirmed closer to the date.</p>
+    <div class="travel-card-actions">
+      ${out('https://www.ayana.com/bali/map/','Open Interactive Map','button')}
+      <a class="button" href="#bali/map">Venue &amp; Map</a>
+    </div>
+  </article>
+</section>
+<section><h2>Explore AYANA</h2><section class="travel-category"><h3 class="travel-category-title">Dining &amp; Drinks</h3><div class="bali-card-grid"><article class="bali-card travel-guide-card">
  <img src="../assets/images/Bali_Travel_Assets/rock-bar.webp" alt="Rock Bar" loading="lazy" decoding="async">
  <div class="travel-card-body"><small>AYANA Resort · Reserve ahead</small><h3>Rock Bar</h3><p>Clifftop cocktails, tapas and Indian Ocean sunsets.</p>
  <div class="travel-card-actions"><a class="button" href="https://www.google.com/maps/search/?api=1&amp;query=Rock%20Bar%20Bali" target="_blank" rel="noopener noreferrer">Open in Google Maps</a><a class="button" href="https://www.ayana.com/bali/dining/rock-bar/" target="_blank" rel="noopener noreferrer">Explore Rock Bar</a></div></div>
@@ -541,19 +517,7 @@ function travel(key) {
  <img src="../assets/images/Bali_Travel_Assets/ayana-farm.webp" alt="AYANA Farm" loading="lazy" decoding="async">
  <div class="travel-card-body"><small>Garden area · Check availability</small><h3>AYANA Farm</h3><p>Take a guided farm walk or join a seasonal workshop.</p>
  <div class="travel-card-actions"><a class="button" href="https://www.google.com/maps/search/?api=1&amp;query=AYANA%20Farm%20Bali" target="_blank" rel="noopener noreferrer">Open in Google Maps</a><a class="button" href="https://www.ayana.com/bali/experiences/ayana-farm/" target="_blank" rel="noopener noreferrer">Explore AYANA Farm</a></div></div>
- </article></div></section></section><section class="travel-transport" id="getting-around">
- <h2>Getting Around</h2>
- <div class="travel-transport-grid">
- <article class="box transport-card"><h3>Within AYANA</h3>
- <p>The complimentary resort tram connects the four hotels and major facilities.</p>
- <dl class="transport-facts"><div><dt>Frequency</dt><dd>Every 5–10 minutes</dd></div><div><dt>Operating hours</dt><dd>7:00 AM – 10:00 PM</dd></div><div><dt>After hours</dt><dd>Contact your hotel concierge</dd></div><div><dt>Private buggy</dt><dd>AYANA Villas guests</dd></div><div><dt>Walking</dt><dd>Directions via the AYANA App</dd></div></dl>
- <a class="button" href="https://www.ayana.com/bali/map/" target="_blank" rel="noopener">Resort Map</a>
- <p class="transport-note">Transport after the wedding dinner will be confirmed closer to the date.</p></article>
- <article class="box transport-card"><h3>Around Bali</h3>
- <dl class="transport-facts"><div><dt>Private Car &amp; Driver</dt><dd>Ideal for full-day trips and groups travelling together.</dd></div><div><dt>Ride-hailing &amp; Taxi</dt><dd>Convenient for shorter journeys. Check pickup points with your hotel.</dd></div><div><dt>Airport Transfer</dt><dd>Hotel and wedding transfer details will be shared closer to the date.</dd></div></dl>
- <a class="button" href="#bali/map">Getting Here</a></article>
- </div>
- </section></div>`;
+ </article></div></section></section></div>`;
 }
 function itinerary(key) {
   return key==='taiwan'
@@ -564,7 +528,7 @@ function itinerary(key) {
         <p class="day-date">October 9–10, 2027</p>
         <h3>Welcome to Bali</h3>
         <p>Suggested arrival on either day. Settle in and explore Bali at your own pace.</p>
-        <a class="button" href="#bali/travel">Explore Bali</a>
+        
       </article>
       <article class="box bali-day">
         <p class="day-date">October 11, 2027</p>
@@ -588,7 +552,7 @@ function itinerary(key) {
         <p class="day-date">October 13, 2027</p>
         <h3>Until We Meet Again</h3>
         <p>Enjoy breakfast, check out and depart Bali, or continue your holiday at your leisure.</p>
-        <a class="button" href="#bali/travel">Explore Bali</a>
+        
       </article>
     </div>`;
 }
@@ -1030,7 +994,7 @@ function rsvp(key) {
   </dialog>`}</div>`;
 }
 function faq() {
-  return `${title('FAQ','section-heading-centered')}<div class="faq-list"><section class="box faq-card"><h3>Wedding &amp; RSVP</h3><details><summary>What is the dress code?</summary><div class="faq-answer"><p>TBD. We will share the dress code before the wedding.</p></div></details><details><summary>What time should I arrive at the ceremony?</summary><div class="faq-answer"><p>The ceremony begins at 5:30 PM on October 12 at TRESNA Chapel. Suggested guest arrival time: TBD.</p></div></details><details><summary>Can I bring a plus-one?</summary><div class="faq-answer"><p>TBD. Please include your proposed guests in your RSVP.</p></div></details><details><summary>Are children welcome?</summary><div class="faq-answer"><p>TBD. Please include children in your RSVP.</p></div></details><details><summary>When is the RSVP deadline?</summary><div class="faq-answer"><p>TBD.</p></div></details><details><summary>Can I update my RSVP after submitting it?</summary><div class="faq-answer"><p>Yes. Submit again using the same full name and email address. Your latest response will be used.</p></div></details><details><summary>Can dietary requirements be accommodated?</summary><div class="faq-answer"><p>Please list each guest&#x27;s dietary requirements in the RSVP. We will coordinate with the venue.</p></div></details><details><summary>What happens if it rains?</summary><div class="faq-answer"><p>The ceremony is indoors at TRESNA Chapel. The outdoor dinner backup plan is TBD.</p></div></details></section><section class="box faq-card"><h3>Accommodation</h3><details><summary>When should I check in and check out?</summary><div class="faq-answer"><p>The planned AYANA stay is October 11–13, 2027. Exact check-in and check-out times: TBD.</p></div></details><details><summary>How will my room be arranged?</summary><div class="faq-answer"><p>We will coordinate accommodation after receiving your RSVP and confirm room allocations separately.</p></div></details><details><summary>Can I choose my preferred hotel and room type?</summary><div class="faq-answer"><p>Yes. Select the number of rooms and your hotel and room type preferences for each room in the RSVP.</p></div></details><details><summary>Can I extend my stay at AYANA?</summary><div class="faq-answer"><p>Extended-stay arrangements and rates: TBD.</p></div></details><details><summary>Can I stay outside AYANA?</summary><div class="faq-answer"><p>Guests arriving early may arrange their own accommodation. Let us know your preferences for the wedding stay in your RSVP.</p></div></details><details><summary>Is breakfast included?</summary><div class="faq-answer"><p>TBD.</p></div></details><details><summary>Can I access facilities across the AYANA resorts?</summary><div class="faq-answer"><p>See the Travel Guide for resort information. Facility access conditions: TBD.</p></div></details></section><section class="box faq-card"><h3>Travel &amp; Transportation</h3><details><summary>Which airport should I fly into?</summary><div class="faq-answer"><p>Ngurah Rai International Airport (DPS), also known as Denpasar International Airport.</p></div></details><details><summary>When should I arrive in Bali?</summary><div class="faq-answer"><p>October 9 or 10 is suggested, with the wedding on October 12 and departure on October 13. See the Itinerary for details.</p></div></details><details><summary>Do I need a visa to visit Bali?</summary><div class="faq-answer"><p>Entry requirements depend on your passport and circumstances. Check the applicable official requirements before departure.</p></div></details><details><summary>Are airport transfers available?</summary><div class="faq-answer"><p>TBD. Share your transfer preferences in the RSVP. Flight numbers are optional.</p></div></details><details><summary>How do I get around the AYANA resort?</summary><div class="faq-answer"><p>See Getting Around in the Travel Guide for resort transport options.</p></div></details><details><summary>What apps should I download before travelling?</summary><div class="faq-answer"><p>TBD.</p></div></details></section><section class="box faq-card"><h3>Practical Information</h3><details><summary>What is the weather like in Bali in October?</summary><div class="faq-answer"><p>TBD. Packing guidance will be shared closer to the wedding.</p></div></details><details><summary>What currency is used in Bali?</summary><div class="faq-answer"><p>Indonesian rupiah (IDR).</p></div></details><details><summary>Are credit cards widely accepted?</summary><div class="faq-answer"><p>Payment methods vary by merchant. Check with individual hotels, restaurants and shops.</p></div></details><details><summary>Do I need a travel adapter?</summary><div class="faq-answer"><p>TBD. Check your device plug and voltage requirements before travelling.</p></div></details><details><summary>How can I access mobile internet?</summary><div class="faq-answer"><p>TBD. We will share suggested roaming, SIM and eSIM options.</p></div></details><details><summary>Should I purchase travel insurance?</summary><div class="faq-answer"><p>Consider coverage suited to your own flights, accommodation and travel plans.</p></div></details></section><section class="box faq-card"><h3>Gifts &amp; Contact</h3><details><summary>Should I bring a wedding gift?</summary><div class="faq-answer"><p>TBD.</p></div></details><details><summary>Who should I contact if I have questions?</summary><div class="faq-answer"><p>Please contact Kevin or Amber directly. Wedding-day contact details: TBD.</p></div></details></section></div>`;
+  return `${title('FAQ','section-heading-centered')}<div class="faq-list"><section class="box faq-card"><h3>Wedding &amp; RSVP</h3><details><summary>What is the dress code?</summary><div class="faq-answer"><p>TBD. We will share the dress code before the wedding.</p></div></details><details><summary>What time should I arrive at the ceremony?</summary><div class="faq-answer"><p>The ceremony begins at 5:30 PM on October 12 at TRESNA Chapel. Suggested guest arrival time: TBD.</p></div></details><details><summary>Can I bring a plus-one?</summary><div class="faq-answer"><p>TBD. Please include your proposed guests in your RSVP.</p></div></details><details><summary>Are children welcome?</summary><div class="faq-answer"><p>TBD. Please include children in your RSVP.</p></div></details><details><summary>When is the RSVP deadline?</summary><div class="faq-answer"><p>TBD.</p></div></details><details><summary>Can I update my RSVP after submitting it?</summary><div class="faq-answer"><p>Yes. Submit again using the same full name and email address. Your latest response will be used.</p></div></details><details><summary>Can dietary requirements be accommodated?</summary><div class="faq-answer"><p>Please list each guest&#x27;s dietary requirements in the RSVP. We will coordinate with the venue.</p></div></details><details><summary>What happens if it rains?</summary><div class="faq-answer"><p>The ceremony is indoors at TRESNA Chapel. The outdoor dinner backup plan is TBD.</p></div></details></section><section class="box faq-card"><h3>Accommodation</h3><details><summary>When should I check in and check out?</summary><div class="faq-answer"><p>The planned AYANA stay is October 11–13, 2027. Exact check-in and check-out times: TBD.</p></div></details><details><summary>How will my room be arranged?</summary><div class="faq-answer"><p>We will coordinate accommodation after receiving your RSVP and confirm room allocations separately.</p></div></details><details><summary>Can I choose my preferred hotel and room type?</summary><div class="faq-answer"><p>Yes. Select the number of rooms and your hotel and room type preferences for each room in the RSVP.</p></div></details><details><summary>Can I extend my stay at AYANA?</summary><div class="faq-answer"><p>Extended-stay arrangements and rates: TBD.</p></div></details><details><summary>Can I stay outside AYANA?</summary><div class="faq-answer"><p>Guests arriving early may arrange their own accommodation. Let us know your preferences for the wedding stay in your RSVP.</p></div></details><details><summary>Is breakfast included?</summary><div class="faq-answer"><p>TBD.</p></div></details><details><summary>Can I access facilities across the AYANA resorts?</summary><div class="faq-answer"><p>See the Travel Guide for resort information. Facility access conditions: TBD.</p></div></details></section><section class="box faq-card"><h3>Travel &amp; Transportation</h3><details><summary>Which airport should I fly into?</summary><div class="faq-answer"><p>Ngurah Rai International Airport (DPS), also known as Denpasar International Airport.</p></div></details><details><summary>When should I arrive in Bali?</summary><div class="faq-answer"><p>October 9 or 10 is suggested, with the wedding on October 12 and departure on October 13. See the Itinerary for details.</p></div></details><details><summary>Do I need a visa to visit Bali?</summary><div class="faq-answer"><p>Entry requirements depend on your passport and circumstances. Check the applicable official requirements before departure.</p></div></details><details><summary>Are airport transfers available?</summary><div class="faq-answer"><p>TBD. Share your transfer preferences in the RSVP. Flight numbers are optional.</p></div></details><details><summary>How do I get around the AYANA resort?</summary><div class="faq-answer"><p>See Getting Around AYANA in the Travel Guide for resort transport options.</p></div></details><details><summary>What apps should I download before travelling?</summary><div class="faq-answer"><p>TBD.</p></div></details></section><section class="box faq-card"><h3>Practical Information</h3><details><summary>What is the weather like in Bali in October?</summary><div class="faq-answer"><p>TBD. Packing guidance will be shared closer to the wedding.</p></div></details><details><summary>What currency is used in Bali?</summary><div class="faq-answer"><p>Indonesian rupiah (IDR).</p></div></details><details><summary>Are credit cards widely accepted?</summary><div class="faq-answer"><p>Payment methods vary by merchant. Check with individual hotels, restaurants and shops.</p></div></details><details><summary>Do I need a travel adapter?</summary><div class="faq-answer"><p>TBD. Check your device plug and voltage requirements before travelling.</p></div></details><details><summary>How can I access mobile internet?</summary><div class="faq-answer"><p>TBD. We will share suggested roaming, SIM and eSIM options.</p></div></details><details><summary>Should I purchase travel insurance?</summary><div class="faq-answer"><p>Consider coverage suited to your own flights, accommodation and travel plans.</p></div></details></section><section class="box faq-card"><h3>Gifts &amp; Contact</h3><details><summary>Should I bring a wedding gift?</summary><div class="faq-answer"><p>TBD.</p></div></details><details><summary>Who should I contact if I have questions?</summary><div class="faq-answer"><p>Please contact Kevin or Amber directly. Wedding-day contact details: TBD.</p></div></details></section></div>`;
 }
 function eventPage(key, requested) {
   const v = venues[key];
